@@ -2,8 +2,8 @@
   "abi": 1,
   "id": "netease",
   "name": "NetEase Cloud Music",
-  "version": "1.0.0",
-  "description": "NetEase Cloud Music music provider for cliamp",
+  "version": "1.1.0",
+  "description": "Play chart tracks or browse a public NetEase Cloud Music profile.",
   "permissions": [
     "provider",
     "http",
@@ -21,11 +21,11 @@
   "fields": [
     {
       "key": "user_id",
-      "label": "User id"
+      "label": "Profile ID"
     },
     {
       "key": "cookies_from",
-      "label": "Optional yt-dlp browser for playback"
+      "label": "Playback browser"
     }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "intro": "Play chart tracks or browse a public NetEase Cloud Music profile.",
+  "needs": [
+    "yt-dlp for playback",
+    "Optional numeric profile ID"
+  ],
+  "next": "Select a chart or press Ctrl+F to find a song.",
+  "fields": {
+    "user_id": {
+      "help": "Optional. Use the number from your profile URL. Leave blank for charts.",
+      "min": 1
+    },
+    "cookies_from": {
+      "help": "Optional. Enter the browser name for yt-dlp, for example firefox."
+    }
+  },
+  "shortcut": "M"
+}
