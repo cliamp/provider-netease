@@ -432,6 +432,7 @@ func songsToTracks(songs []song) []playlist.Track {
 			Title:        s.Name,
 			Artist:       joinArtists(s.Artists),
 			Album:        s.Album.Name,
+			AlbumArtURL:  songCoverURL(s.Album.PicURL),
 			TrackNumber:  s.TrackNumber,
 			Stream:       true,
 			DurationSecs: millisToSeconds(s.DurationMS),
@@ -443,6 +444,23 @@ func songsToTracks(songs []song) []playlist.Track {
 
 func songURL(id int64) string {
 	return "https://music.163.com/#/song?id=" + strconv.FormatInt(id, 10)
+}
+
+// songCoverURL returns the album cover NetEase supplied. Older responses use
+// http on the p1-p4.music.126.net shards; the scheme is upgraded because the
+// daemon publishes only HTTPS.
+func songCoverURL(picURL string) string {
+	url := strings.TrimSpace(picURL)
+	switch {
+	case url == "":
+		return ""
+	case strings.HasPrefix(url, "http://"):
+		return "https://" + strings.TrimPrefix(url, "http://")
+	case strings.HasPrefix(url, "//"):
+		return "https:" + url
+	default:
+		return url
+	}
 }
 
 func joinArtists(artists []artist) string {
@@ -577,5 +595,6 @@ type artist struct {
 }
 
 type album struct {
-	Name string `json:"name"`
+	Name   string `json:"name"`
+	PicURL string `json:"picUrl"`
 }

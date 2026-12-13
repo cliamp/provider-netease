@@ -72,14 +72,14 @@ func TestTracksMapsSongs(t *testing.T) {
 				"trackIds":[{"id":100},{"id":200}],
 				"tracks":[{"id":100,"name":"First Track","dt":123456,"no":3,
 				 "ar":[{"name":"Artist One"},{"name":"Artist Two"}],
-				 "al":{"name":"Album One"}}]}}`))
+				 "al":{"name":"Album One","picUrl":"http://p3.music.126.net/a==/1.jpg?param=300y300"}}]}}`))
 		case "/api/song/detail":
 			if got := r.URL.Query().Get("ids"); got != "[200]" {
 				t.Errorf("ids = %q, want [200]", got)
 			}
 			w.Write([]byte(`{"code":200,"songs":[{"id":200,"name":"Second Track",
 				"duration":1000,"no":4,"artists":[{"name":"Artist Three"}],
-				"album":{"name":"Album Two"}}]}`))
+				"album":{"name":"Album Two","picUrl":"https://p2.music.126.net/b==/2.jpg"}}]}`))
 		default:
 			t.Errorf("unexpected path %s", r.URL.Path)
 			http.NotFound(w, r)
@@ -93,20 +93,20 @@ func TestTracksMapsSongs(t *testing.T) {
 		t.Fatalf("Tracks() error = %v", err)
 	}
 	want := []struct {
-		path, title, artist, album string
-		number, secs               int
-		id                         string
+		path, title, artist, album, art string
+		number, secs                    int
+		id                              string
 	}{
-		{"https://music.163.com/#/song?id=100", "First Track", "Artist One, Artist Two", "Album One", 3, 124, "100"},
-		{"https://music.163.com/#/song?id=200", "Second Track", "Artist Three", "Album Two", 4, 1, "200"},
+		{"https://music.163.com/#/song?id=100", "First Track", "Artist One, Artist Two", "Album One", "https://p3.music.126.net/a==/1.jpg?param=300y300", 3, 124, "100"},
+		{"https://music.163.com/#/song?id=200", "Second Track", "Artist Three", "Album Two", "https://p2.music.126.net/b==/2.jpg", 4, 1, "200"},
 	}
 	if len(tracks) != len(want) {
 		t.Fatalf("got %d tracks, want %d", len(tracks), len(want))
 	}
 	for i, w := range want {
 		tr := tracks[i]
-		if tr.Path != w.path || tr.Title != w.title || tr.Artist != w.artist || tr.Album != w.album {
-			t.Errorf("track %d = path %q title %q artist %q album %q", i, tr.Path, tr.Title, tr.Artist, tr.Album)
+		if tr.Path != w.path || tr.Title != w.title || tr.Artist != w.artist || tr.Album != w.album || tr.AlbumArtURL != w.art {
+			t.Errorf("track %d = path %q title %q artist %q album %q art %q", i, tr.Path, tr.Title, tr.Artist, tr.Album, tr.AlbumArtURL)
 		}
 		if tr.TrackNumber != w.number || tr.DurationSecs != w.secs {
 			t.Errorf("track %d = number %d secs %d, want %d %d", i, tr.TrackNumber, tr.DurationSecs, w.number, w.secs)
